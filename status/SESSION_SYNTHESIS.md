@@ -261,3 +261,13 @@ the reviewed cancellation fix, public API docs and CPython notices. Prior alpha.
 and its old GitHub draft remain intact. Detailed receipts are in VALIDATION and
 history/2026-10-17-alpha2-published.md. No live-model calls occurred. Publication is
 complete; unresolved owner/governance facts remain follow-ups, not claimed sign-offs.
+
+## 2026-12-18 — Dependency maintenance
+
+The base64 update in #1 covers the optional image dependency. #2 repeated its
+root manifest edit without the matching lockfile change. The app enables only
+`typesafe`. The update retains #1 and the setup-python pin from #4. The combined
+lockfile update at `4275867` covers #5–#8 in both packages, using Tokio 1.54.2.
+Previously, the separate updates left the library on an older URL parser and
+the app on an older JSON parser. Replacing yanked Serde entries also restored
+fresh offline consumer resolution. The published alpha.2 archive is unchanged.

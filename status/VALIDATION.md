@@ -1,5 +1,31 @@
 # Validation evidence
 
+## Dependency maintenance — 2026-12-18
+
+Verified source `4275867bb464d785bf2196789549ec9d6e5dfb26` includes the
+original commits from #1 and #4 and a paired refresh of the library and
+triage app lockfiles. It changes no Rust source or reference fixture.
+
+- Local macOS arm64, Rust 1.100.0, locked builds. Formatting, strict Clippy
+  for the library and app, 54 default tests, 88 all-feature tests, four
+  doctests, strict rustdoc and fixture provenance passed. The standalone
+  app passed 32 localhost scenarios and the Python tooling passed 19 tests.
+- cargo-audit 0.22.2 with warnings denied checked 137 dependencies per lock
+  against [RustSec d1dd20e](https://github.com/RustSec/advisory-db/commit/d1dd20eee77ca1ca60ed63d7bc9c0d1db691e284).
+  Each reported zero matching advisories and zero warnings, down from six
+  advisory matches and four yanked package warnings per lock on `8baa485`.
+  No ignores were added. This result is specific to that database snapshot.
+- The archive check passed for default and optional-feature consumers. The
+  default graph retains runtime and transport isolation. The locked all-feature
+  publication dry run passed. No upload or hosted model call occurred.
+- [CI 50364613113](https://github.com/jasonduncan/semantic-operators-rs/actions/runs/50364613113)
+  passed on stable and 1.85.0 across Linux, macOS and Windows, including the
+  feature, packaging and documentation jobs.
+- [Dependency checks 50364613174](https://github.com/jasonduncan/semantic-operators-rs/actions/runs/50364613174)
+  passed for both lockfiles, license policies, sources, bans and unused dependencies.
+  [Secret scan 50364612979](https://github.com/jasonduncan/semantic-operators-rs/actions/runs/50364612979)
+  passed on the same source.
+
 ## M7 standalone consumer — 2026-10-17
 
 The library source, frozen tests and Cargo package are unchanged. Added an

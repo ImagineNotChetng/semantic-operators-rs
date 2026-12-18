@@ -1,12 +1,14 @@
 # Development handoff
 
-2026-10-17 · alpha.2 publication complete; portfolio active, execution complete.
+2026-12-18 · dependency refresh complete · alpha.2 remains the published version.
 
 1. Read CURRENT, VALIDATION and docs/RELEASE; check clean Git state and remote main.
 2. Published version is 0.1.0-alpha.2 at 291c8cca0264ed341089af39001d52469e4dd1c9.
    Do not repeat the upload or alter its immutable tag. GitHub prerelease, registry
    checksum/VCS identity, docs.rs and fresh registry consumers are verified.
-3. Select the next bounded product issue (Unicode diagnostic parity is issue #3)
+3. Both Cargo lockfiles were refreshed together at `4275867`. Check each with
+   `cargo audit --file <lockfile> --deny warnings` on future dependency changes.
+   Select the next bounded product issue (Unicode diagnostic parity is issue #3)
    or resolve owner/governance follow-ups in the open-source review. Main protection
    and trusted-publishing files remain proposals; release authorization did not
    invent account/legal sign-offs. The older alpha.1 GitHub draft is preserved.

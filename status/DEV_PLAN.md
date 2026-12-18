@@ -235,3 +235,10 @@ exact-source CI, registry archive identity, fresh default/optional consumers,
 docs.rs and the annotated tag/GitHub prerelease all pass. No release work remains.
 Next scope is a selected product issue or the owner/governance follow-ups above.
 No live-model qualification or performance measurement was added.
+
+## Dependency maintenance complete — 2026-12-18
+
+The library and standalone app retain independent lockfiles. Both now resolve
+the same updated JSON, URL, TLS, Serde and Tokio dependencies. Verification
+covers both audits, the Rust 1.85 and stable matrix, and fresh consumers of the
+package. The next product issue remains separate from release work.
